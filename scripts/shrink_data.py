@@ -1,6 +1,6 @@
 # scripts/shrink_data.py
 import pandas as pd
-from src.config import EXCLUDED_FUNDS_PATTERN
+from src.fund_filters import EXCLUDED_FUNDS_PATTERN
 from src.analysis import precompute_fund_stats
 
 def main():
