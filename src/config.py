@@ -1,23 +1,5 @@
 # src/config.py
-from pydantic_settings import BaseSettings
-from pydantic import Field
-
-# 1. Centralized Constants
-EXCLUDED_FUND_KEYWORDS = [
-    "FMP", "FIXED MATURITY", "FIXED TERM", "SERIES", "INTERVAL FUND",
-    "CAPITAL PROTECTION", "CLOSED ENDED", "CLOSE ENDED", "CLOSE-ENDED",
-    "CAP PROTECTION", "LIMITED OFFER", "NFO", "MATURITY", "TARGET MATURITY",
-    "SEGREGATED PORTFOLIO", "LOCK-IN", "LIMITED PERIOD",
-    "OVERNIGHT", "LIQUID", "ULTRA SHORT", "ULTRA-SHORT", "MONEY MARKET",
-    "GILT", "ARBITRAGE", "SHORT DURATION", "LOW DURATION", "CORPORATE BOND",
-    "CREDIT RISK", "DYNAMIC BOND", "BANKING AND PSU", "ETF"
-]
-
-# Create a pre-compiled regex pattern for efficient filtering across the app
-import re
-EXCLUDED_FUNDS_PATTERN = re.compile("|".join(EXCLUDED_FUND_KEYWORDS), re.IGNORECASE)
-
-# 2. Environment Settings
+# Environment Settings
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from pydantic import Field
 
